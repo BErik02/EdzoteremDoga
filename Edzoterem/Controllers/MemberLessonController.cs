@@ -109,7 +109,7 @@ namespace Edzoterem.Controllers
                     })
                 });
 
-                return Ok(result);
+                return StatusCode(201,result);
             }
             catch
             {
@@ -131,7 +131,29 @@ namespace Edzoterem.Controllers
                     return StatusCode(404, "Nincs ilyen tag.");
                 }
 
-                return StatusCode(201, member);
+                var result = new
+                {
+                    Member = new
+                    {
+                        member.Id,
+                        member.Name,
+                        member.Email,
+                        member.City,
+                        member.BirthYear,
+                        member.RegTime
+                    },
+                    Lessons = member.Lessons.Select(lesson => new
+                    {
+                        lesson.Id,
+                        lesson.Name,
+                        lesson.Trainer,
+                        lesson.DurationMinutes,
+                        lesson.Level,
+                        lesson.RegTime
+                    })
+                };
+
+                return StatusCode(201, result);
             }
             catch
             {

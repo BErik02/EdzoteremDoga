@@ -1,0 +1,6 @@
+@Edzoterem_HostAddress = http://localhost:5271
+
+GET {{Edzoterem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
